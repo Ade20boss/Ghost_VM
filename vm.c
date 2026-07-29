@@ -12,7 +12,8 @@
 
 
 //Integer object constructor
-object_t *new_object_integer(int value){
+object_t *new_object_integer(int value)
+{
     //Allocate enough memory for an object
     object_t *new_obj = malloc(sizeof(object_t));
     //check if memory allocation fails
@@ -28,7 +29,8 @@ object_t *new_object_integer(int value){
 }
 
 //Float object constructor
-object_t *new_object_float(float value){
+object_t *new_object_float(float value)
+{
     //check above function, we're essentialy doing the same thing
    object_t *new_obj = malloc(sizeof(object_t));
    if (new_obj == NULL){
@@ -41,7 +43,8 @@ object_t *new_object_float(float value){
 }
 
 
-object_t *new_object_string(char *value){
+object_t *new_object_string(char *value)
+{
     //Allocate enough memory for object
    object_t *new_obj = malloc(sizeof(object_t));
    //check if memory allocation fails
@@ -63,7 +66,8 @@ object_t *new_object_string(char *value){
    return new_obj;
 }
 
-object_t *new_object_vector(size_t dimens, float *coords){
+object_t *new_object_vector(size_t dimens, float *coords)
+{
     object_t *new_object = malloc(sizeof(object_t));
     if (new_object == NULL){
         return NULL;
@@ -83,7 +87,8 @@ object_t *new_object_vector(size_t dimens, float *coords){
     return new_object;
 }
 
-object_t *new_object_collection(size_t capacity, bool is_stack) {
+object_t *new_object_collection(size_t capacity, bool is_stack) 
+{
     //check if capacity is 0
     if (capacity <= 0){
         fprintf(stderr, "Cannot initialize collection kind with 0 capacity\n");
@@ -114,7 +119,8 @@ object_t *new_object_collection(size_t capacity, bool is_stack) {
 
 }
 
-int object_length(object_t *obj){
+int object_length(object_t *obj)
+{
     if (obj == NULL){
         fprintf(stderr, "Cannot perform operation on null parameters\n");
         return -1;
@@ -139,7 +145,8 @@ int object_length(object_t *obj){
 
 
 
-int collection_append(object_t *collection, object_t *item){
+int collection_append(object_t *collection, object_t *item)
+{
     if(collection == NULL || item == NULL){
         fprintf(stderr, "Cannot perform operation on null object\n");
         return -1;
@@ -168,7 +175,8 @@ int collection_append(object_t *collection, object_t *item){
     return 0;
 }
 
-int collection_set(object_t *collection, size_t index, object_t *value){
+int collection_set(object_t *collection, size_t index, object_t *value)
+{
     if (collection == NULL || value == NULL){
         fprintf(stderr, "Unable to perform operation with null values\n");
         return -1;
@@ -191,7 +199,8 @@ int collection_set(object_t *collection, size_t index, object_t *value){
 }
 
 
-object_t *collection_access(object_t *collection, size_t index){
+object_t *collection_access(object_t *collection, size_t index)
+{
     if (collection == NULL){
         fprintf(stderr, "Unable to perform operation with null values\n");
         return NULL;
@@ -217,8 +226,8 @@ object_t *collection_access(object_t *collection, size_t index){
 }
 
 
-int is_empty(object_t *collection_stack){
-
+int is_empty(object_t *collection_stack)
+{
     if (collection_stack == NULL){
         fprintf(stderr, "Cannot perform empty function on null object\n");
         return -1;
@@ -241,7 +250,8 @@ int is_empty(object_t *collection_stack){
 }
 
 
-object_t *collection_pop(object_t *collection){
+object_t *collection_pop(object_t *collection)
+{
     if (collection == NULL){
         return NULL;
     }   
@@ -264,7 +274,8 @@ object_t *collection_pop(object_t *collection){
     return popped_item;
 }
 
-object_t *stack_peek(object_t *collection){
+object_t *stack_peek(object_t *collection)
+{
     if (collection == NULL){
         return NULL;
     }
@@ -289,7 +300,8 @@ object_t *stack_peek(object_t *collection){
 }
 
 
-void object_free(object_t *obj){
+void object_free(object_t *obj)
+{
     if (obj == NULL){
         return;
     }
@@ -314,7 +326,8 @@ void object_free(object_t *obj){
 
 
 
-object_t *object_add(object_t *a, object_t *b){
+object_t *object_add(object_t *a, object_t *b)
+{
         /**
      * @brief Performs a polymorphic addition or collection merge.
      *
@@ -464,7 +477,8 @@ object_t *object_add(object_t *a, object_t *b){
 
 }
 
-bool object_equals(object_t *a, object_t *b){
+bool object_equals(object_t *a, object_t *b)
+{
     if (a == NULL || b == NULL){
         return false;
     }
@@ -474,32 +488,41 @@ bool object_equals(object_t *a, object_t *b){
     }
     switch (a -> kind){
         case INTEGER:
-            if(a -> data.v_int == b -> data.v_int){
+            if(a -> data.v_int == b -> data.v_int)
+            {
                 return true;
             }
-            else{
+            else
+            {
                 return false;
             }
         case FLOAT:
-            if(fabsf(a -> data.v_float - b -> data.v_float) <= EPSILON){
+            if(fabsf(a -> data.v_float - b -> data.v_float) <= EPSILON)
+            {
                 return true;
             }
-            else{
+            else
+            {
                 return false;
             }
         case STRING:
-            if(strcmp(a -> data.v_string,  b -> data.v_string) == 0){
+            if(strcmp(a -> data.v_string,  b -> data.v_string) == 0)
+            {
                 return true;
             }
-            else {
+            else 
+            {
                 return false;
             }
         case COLLECTION:
-            if (b -> data.v_collection.length != a -> data.v_collection.length){
+            if (b -> data.v_collection.length != a -> data.v_collection.length)
+            {
                 return false;
             }
-            else{
-                for (size_t i = 0; i < b -> data.v_collection.length; i++){
+            else
+            {
+                for (size_t i = 0; i < b -> data.v_collection.length; i++)
+                {
                     object_t *a_check = a -> data.v_collection.data[i];
                     object_t *b_check = b -> data.v_collection.data[i];
 
@@ -535,7 +558,8 @@ bool object_equals(object_t *a, object_t *b){
     return false;
 }
 
-object_t *object_clone(object_t *obj){
+object_t *object_clone(object_t *obj)
+{
     if (obj == NULL){
         fprintf(stderr, "Cannot perform operation on Null data\n");
         return NULL;   
@@ -567,7 +591,8 @@ object_t *object_clone(object_t *obj){
     return NULL;
 }
 
-object_t *object_subtract(object_t *a, object_t *b){
+object_t *object_subtract(object_t *a, object_t *b)
+{
      if (a == NULL || b == NULL){
         fprintf(stderr, "Cannot perform operation on Null data\n");
         return NULL;
@@ -1049,17 +1074,21 @@ void run_vm(vm_t *vm){
         return;
     }
 
-    if (vm->ip >= vm->bytecode_len) 
-    { 
-        printf("--- VM HALTED ----\n");
+    if (vm->ip >= vm->bytecode_len)
+    {
+        // Nothing to execute, or ip already past the end: no OP_HALT was reached.
+        fprintf(stderr, "VM Error: ip overran bytecode without HALT\n");
         return;
     }
 
     printf("--- VM BOOT SEQUENCE INITIATED ---\n");
     while(true){
-        if (vm->ip >= vm->bytecode_len) 
-        { 
-            printf("--- VM HALTED ----\n");
+        if (vm->ip >= vm->bytecode_len)
+        {
+            // A well-formed batch ends with OP_HALT, which returns from the
+            // switch below. Falling off the end here means the bytecode ran
+            // out WITHOUT a HALT -- a malformed program, not a clean exit.
+            fprintf(stderr, "VM Error: ip overran bytecode without HALT\n");
             return;
         }
         uint8_t instruction = vm -> bytecode[vm -> ip];
@@ -1321,4 +1350,3 @@ void run_vm(vm_t *vm){
 
     }
 }
-
