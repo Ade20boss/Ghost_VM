@@ -9,9 +9,14 @@
 int main()
 {
     opcodebatch *staging_array[3];
-    staging_array[0] = malloc(sizeof(opcodebatch) + 256);
-    staging_array[1] = malloc(sizeof(opcodebatch) + 256);
-    staging_array[2] = malloc(sizeof(opcodebatch) + 256);
+    // CAPACITY CONTRACT: the emit_* functions bounds-check every write against
+    // BATCH_SIZE_MAX, so each batch MUST be allocated with BATCH_SIZE_MAX bytes
+    // of opcode space. Allocating less (this used to be 256) lets emit_* write
+    // past the buffer while its bounds check still "passes", because the check
+    // trusts BATCH_SIZE_MAX rather than the real allocation size.
+    staging_array[0] = malloc(sizeof(opcodebatch) + BATCH_SIZE_MAX);
+    staging_array[1] = malloc(sizeof(opcodebatch) + BATCH_SIZE_MAX);
+    staging_array[2] = malloc(sizeof(opcodebatch) + BATCH_SIZE_MAX);
     if (staging_array[0] == NULL || staging_array[1] == NULL || staging_array[2] == NULL)
     {
         fprintf(stderr, "LMAOO NOTHING FOR YOU BRO");
