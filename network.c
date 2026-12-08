@@ -84,17 +84,21 @@ int emit_float(opcodebatch *batch, float value)
 
 int emit_string(opcodebatch *batch, int length, char *text)
 {
-    if ((batch -> write_head + 5 + length) > BATCH_SIZE_MAX)
+    if (length < 0 ||
+        batch->write_head > BATCH_SIZE_MAX ||
+        BATCH_SIZE_MAX - batch->write_head < 5 ||
+        (uint32_t)length > (BATCH_SIZE_MAX - batch->write_head - 5))
     {
-        fprintf(stderr, "LMAOO NOTHING FOR YOU BRO");
-        return 1;        
+        fprintf(stderr, "Error: emit_string invalid length or batch overflow\n");
+        return 1;
     }
-    batch -> opcodes[batch -> write_head] = OP_PUSH_STRING;
-    batch -> write_head += 1;
-    memcpy(&batch -> opcodes[batch -> write_head], &length, sizeof(int));
-    batch -> write_head += 4;
-    memcpy(&batch -> opcodes[batch -> write_head], text, length);
-    batch -> write_head += length;
+    uint32_t ulen = (uint32_t)length;
+    batch->opcodes[batch->write_head] = OP_PUSH_STRING;
+    batch->write_head += 1;
+    memcpy(&batch->opcodes[batch->write_head], &ulen, sizeof(uint32_t));
+    batch->write_head += 4;
+    memcpy(&batch->opcodes[batch->write_head], text, ulen);
+    batch->write_head += ulen;
 
     return 0;
 }
