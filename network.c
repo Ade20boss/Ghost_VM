@@ -38,7 +38,7 @@ int emit_int(opcodebatch *batch, int value)
 {
     if (batch->write_head + 5 > BATCH_SIZE_MAX)
     {
-        fprintf(stderr, "LMAOO NOTHING FOR YOU BRO");
+        fprintf(stderr, "Error: emit_int batch overflow\n");
         return 1;
     }
     batch -> opcodes[batch -> write_head] = OP_PUSH_INT;
@@ -53,7 +53,7 @@ int emit_instructions(opcodebatch *batch, uint8_t instruction)
 {
     if (batch->write_head + 1 > BATCH_SIZE_MAX)
     {
-        fprintf(stderr, "LMAOO NOTHING FOR YOU BRO");
+        fprintf(stderr, "Error: emit_instructions batch overflow\n");
         return 1;
     }
 
@@ -71,7 +71,7 @@ int emit_float(opcodebatch *batch, float value)
 {
     if (batch -> write_head + 5 > BATCH_SIZE_MAX)
     {
-        fprintf(stderr, "LMAOO NOTHING FOR YOU BRO");
+        fprintf(stderr, "Error: emit_float batch overflow\n");
         return 1;        
     }
     batch -> opcodes[batch -> write_head] = OP_PUSH_FLOAT;

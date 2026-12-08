@@ -19,7 +19,7 @@ int main()
     staging_array[2] = malloc(sizeof(opcodebatch) + BATCH_SIZE_MAX);
     if (staging_array[0] == NULL || staging_array[1] == NULL || staging_array[2] == NULL)
     {
-        fprintf(stderr, "LMAOO NOTHING FOR YOU BRO");
+        fprintf(stderr, "Error: failed to allocate opcodebatch buffer\n");
         return 1; 
     }
     staging_array[0] -> batch_id = 100;
@@ -133,14 +133,14 @@ int main()
     packagerResult packet = packager(staging_array, 3);
     if (packet.error == 1)
     {
-        fprintf(stderr, "LMAOO NOTHING FOR YOU BRO");
+        fprintf(stderr, "Error: failed to package bytecode batches\n");
         free(staging_array[0]); free(staging_array[1]); free(staging_array[2]);
         return 1; 
     }
     ParserResult parsed = parser(packet.buff, packet.size);
     if (parsed.error == 1)
     {
-        fprintf(stderr, "LMAOO NOTHING FOR YOU BRO");
+        fprintf(stderr, "Error: failed to parse incoming packet\n");
         free(staging_array[0]); free(staging_array[1]); free(staging_array[2]);
         return 1; 
     }
