@@ -19,7 +19,8 @@ typedef enum {
     OP_SUB              = 0x07,
     OP_MUL              = 0x08,
     OP_DIV              = 0x09,
-    OP_PRINT            = 0x0A
+    OP_PRINT            = 0x0A,
+    OP_EQUALS           = 0x0B
 } Opcode;
 
 // --- The Core Tape Container ---

@@ -52,10 +52,10 @@ typedef struct Object{
 } object_t;
 
 typedef struct {
-    uint8_t *bytecode;
-    size_t ip;
-    size_t   bytecode_len;
-    object_t *operand_stack;
+    uint8_t *bytecode; //bytecode array
+    size_t ip;  //instruction pointer
+    size_t   bytecode_len; //length of bytecode
+    object_t *operand_stack; //VM stack
 } vm_t;
 
 

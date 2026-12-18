@@ -92,6 +92,15 @@ int emit_string(opcodebatch *batch, int length, char *text)
         fprintf(stderr, "Error: emit_string invalid length or batch overflow\n");
         return 1;
     }
+
+    if (length > 0)
+    {
+        if (text == NULL)
+        {
+            fprintf(stderr, "Error: emit_string invalid length or batch overflow\n");
+            return 1;
+        }
+    }
     uint32_t ulen = (uint32_t)length;
     batch->opcodes[batch->write_head] = OP_PUSH_STRING;
     batch->write_head += 1;

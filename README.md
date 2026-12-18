@@ -357,7 +357,10 @@ OP_SUB              0x07    none            pops 2, pushes result
 OP_MUL              0x08    none            pops 2, pushes result
 OP_DIV              0x09    none            pops 2, pushes result
 OP_PRINT            0x0A    none            pops 1, prints, frees
+OP_EQUALS           0x0B    none            pops 2, pushes INTEGER 1 or 0
 ```
+
+**`OP_EQUALS`:** pops two values and pushes `1` if they are equal, `0` if they are not. It calls `object_equals(pop2, pop1)`, which compares by kind first: objects of different kinds are never equal, so `1` and `1.0` compare as not equal. Integers compare exactly; floats and vector coordinates compare within `EPSILON` (`0.00001`); strings compare by content with `strcmp`; collections compare element by element, recursively. The result is an INTEGER rather than a separate boolean type.
 
 **Variable-length encoding:** `OP_PUSH_INT` and `OP_PUSH_FLOAT` consume 5 bytes total (1 opcode + 4 operand). `OP_PUSH_STRING` consumes `1 + 4 + length` bytes — the 4-byte length field is read first, then exactly that many bytes of string data. `OP_BUILD_COLLECTION` and `OP_BUILD_VECTOR` read a single byte count/dimension immediately after the opcode byte.
 

@@ -164,6 +164,7 @@ int collection_append(object_t *collection, object_t *item)
         fprintf(stderr, "Error: Can't perform append operation on non_collection kind\n");
         return -1;
     }
+    
     if (collection->data.v_collection.capacity == collection->data.v_collection.length)
     {
         size_t new_cap = collection->data.v_collection.capacity * 2;
@@ -545,13 +546,13 @@ bool object_equals(object_t *a, object_t *b)
             return false;
         }
     case FLOAT:
-        if (fabsf(a->data.v_float - b->data.v_float) <= EPSILON)
+        if (fabsf(a->data.v_float - b->data.v_float) >= EPSILON)
         {
-            return true;
+            return false;
         }
         else
         {
-            return false;
+            return true;
         }
     case STRING:
         if (strcmp(a->data.v_string, b->data.v_string) == 0)
@@ -591,7 +592,7 @@ bool object_equals(object_t *a, object_t *b)
         {
             for (size_t i = 0; i < b->data.v_vector.dimensions; i++)
             {
-                if (fabsf(b->data.v_vector.coords[i] - a->data.v_vector.coords[i]) >= EPSILON)
+                if (fabsf(a->data.v_vector.coords[i] - b->data.v_vector.coords[i]) >= EPSILON)
                 {
                     return false;
                 }
@@ -1218,7 +1219,7 @@ void run_vm(vm_t *vm)
             return;
         case OP_PUSH_INT:
         {
-            if (vm->ip + 4 > vm->bytecode_len)
+            if (vm->bytecode_len - vm->ip < 4)
             {
                 fprintf(stderr, "VM Error: truncated OP_PUSH_INT operand\n");
                 return;
@@ -1232,7 +1233,7 @@ void run_vm(vm_t *vm)
         }
         case OP_PUSH_FLOAT:
         {
-            if (vm->ip + 4 > vm->bytecode_len)
+            if (vm->bytecode_len - vm->ip < 4)
             {
                 fprintf(stderr, "VM Error: truncated OP_PUSH_FLOAT operand\n");
                 return;
@@ -1469,6 +1470,50 @@ void run_vm(vm_t *vm)
 
             break;
         }
+
+        case OP_EQUALS:
+        {
+            object_t *pop1 = collection_pop(vm -> operand_stack);
+            object_t *pop2 = collection_pop(vm -> operand_stack);
+
+            if (pop1 == NULL || pop2 == NULL)
+            {
+                fprintf(stderr, "VM Error: Stack is empty");
+                object_free(pop1);
+                object_free(pop2);
+                return;
+            }
+
+            bool is_equal = object_equals(pop2, pop1);
+            object_t *result = new_object_integer(is_equal ? 1:0);
+
+            if (result == NULL)
+            {
+                fprintf(stderr, "VM Error: Could not create integer");
+                object_free(pop1);
+                object_free(pop2);
+                return;
+            }
+
+            if(collection_append(vm -> operand_stack, result) != 0)
+            {
+                fprintf(stderr, "VM ERROR: Could not append result to stack");
+                object_free(pop1);
+                object_free(pop2);
+                return;
+            }
+
+            object_free(pop1);
+            object_free(pop2);
+            break;
+
+        }
+
+            
+
+            
+            
+            
 
         case OP_PRINT:
         {
